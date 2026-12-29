@@ -7,9 +7,9 @@
 // 5. Replace the values below
 
 export const emailjsConfig = {
-  publicKey: 'YOUR_PUBLIC_KEY', // Replace with your EmailJS Public Key
-  serviceId: 'YOUR_SERVICE_ID', // Replace with your EmailJS Service ID
-  templateId: 'YOUR_TEMPLATE_ID', // Replace with your EmailJS Template ID
-  recipientEmail: 'omemmedzade@std.beu.edu.az', // Recipient email address
+  publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY || 'YOUR_PUBLIC_KEY', // Replace with your EmailJS Public Key
+  serviceId: import.meta.env.VITE_EMAILJS_SERVICE_ID || 'YOUR_SERVICE_ID', // Replace with your EmailJS Service ID
+  templateId: import.meta.env.VITE_EMAILJS_TEMPLATE_ID || 'YOUR_TEMPLATE_ID', // Replace with your EmailJS Template ID
+  recipientEmail: import.meta.env.VITE_CONTACT_EMAIL || 'your-email@example.com', // Recipient email address
 };
 

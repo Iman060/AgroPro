@@ -40,7 +40,7 @@ Mesaj:
 Bu mesaj AqroVix İdarəetmə Sistemi vasitəsilə göndərilmişdir.
 ```
 
-4. In the **To Email** field, enter: `omemmedzade@std.beu.edu.az`
+4. In the **To Email** field, enter: `your-email@example.com`
 5. Save the template
 6. Copy your **Template ID** (e.g., `template_xxxxx`)
 
@@ -56,10 +56,10 @@ Bu mesaj AqroVix İdarəetmə Sistemi vasitəsilə göndərilmişdir.
 
 ```javascript
 export const emailjsConfig = {
-  publicKey: 'YOUR_PUBLIC_KEY', // Replace with your Public Key
-  serviceId: 'YOUR_SERVICE_ID', // Replace with your Service ID
-  templateId: 'YOUR_TEMPLATE_ID', // Replace with your Template ID
-  recipientEmail: 'omemmedzade@std.beu.edu.az', // Already set
+  publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY || 'YOUR_PUBLIC_KEY', // Replace with your Public Key
+  serviceId: import.meta.env.VITE_EMAILJS_SERVICE_ID || 'YOUR_SERVICE_ID', // Replace with your Service ID
+  templateId: import.meta.env.VITE_EMAILJS_TEMPLATE_ID || 'YOUR_TEMPLATE_ID', // Replace with your Template ID
+  recipientEmail: import.meta.env.VITE_CONTACT_EMAIL || 'your-email@example.com', // Replace with your email
 };
 ```
 
@@ -68,7 +68,7 @@ export const emailjsConfig = {
 1. Start your development server: `npm run dev`
 2. Navigate to the Contact page
 3. Fill out and submit the form
-4. Check the email inbox at `omemmedzade@std.beu.edu.az`
+4. Check the email inbox at `your-email@example.com`
 
 ## Fallback Behavior
 

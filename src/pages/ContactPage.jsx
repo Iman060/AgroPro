@@ -23,7 +23,7 @@ export default function ContactPage() {
       // Check if EmailJS is configured
       if (emailjsConfig.publicKey === 'YOUR_PUBLIC_KEY') {
         // Fallback: Use mailto link if EmailJS is not configured
-        const mailtoLink = `mailto:omemmedzade@std.beu.edu.az?subject=${encodeURIComponent(formData.subject)}&body=${encodeURIComponent(`Ad: ${formData.name}\nEmail: ${formData.email}\n\nMesaj:\n${formData.message}`)}`;
+        const mailtoLink = `mailto:${emailjsConfig.recipientEmail}?subject=${encodeURIComponent(formData.subject)}&body=${encodeURIComponent(`Ad: ${formData.name}\nEmail: ${formData.email}\n\nMesaj:\n${formData.message}`)}`;
         window.location.href = mailtoLink;
         toast.success('Email proqramınız açılır...');
         setFormData({ name: '', email: '', subject: '', message: '' });
@@ -162,10 +162,10 @@ export default function ContactPage() {
                     <div>
                       <h3 className="font-bold text-lg mb-1">Email</h3>
                       <a 
-                        href="mailto:omemmedzade@std.beu.edu.az" 
+                        href={`mailto:${emailjsConfig.recipientEmail}`} 
                         className="text-gray-400 hover:text-green-500 transition-colors"
                       >
-                        omemmedzade@std.beu.edu.az
+                        {emailjsConfig.recipientEmail}
                       </a>
                     </div>
                   </div>
